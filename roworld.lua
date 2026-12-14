@@ -193,11 +193,14 @@ local Gui = create("ScreenGui", {
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 })
 
--- parent where the game's own UI lives; an executor "CoreGui" can render invisibly
+-- gethui() is the only container this executor actually draws (verified by test)
 local function parentGui()
-	local placed = pcall(function() Gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end) and Gui.Parent ~= nil
+	local placed = false
+	if gethui then
+		placed = pcall(function() Gui.Parent = gethui() end) and Gui.Parent ~= nil
+	end
 	if not placed then
-		pcall(function() Gui.Parent = gethui() end)
+		pcall(function() Gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end)
 	end
 	if not Gui.Parent then
 		pcall(function() Gui.Parent = game:GetService("CoreGui") end)
@@ -207,11 +210,11 @@ end
 parentGui()
 State.Gui = Gui
 
--- if the panel never gets real size, the parent is wrong: try another one
+-- if nothing laid out, fall back to PlayerGui
 task.delay(1.5, function()
 	if Gui.Parent and Gui.AbsoluteSize.Magnitude < 1 then
-		pcall(function() Gui.Parent = game:GetService("CoreGui") end)
-		print("[expcheat] gui re-parented, size was 0")
+		pcall(function() Gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end)
+		print("[expcheat] gui re-parented to PlayerGui, size was 0")
 	end
 end)
 
