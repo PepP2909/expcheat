@@ -10,8 +10,8 @@ local sg = Instance.new("ScreenGui")
 sg.Name = "expcheat_spy"
 sg.DisplayOrder = 99999
 sg.IgnoreGuiInset = true
-local placed = pcall(function() sg.Parent = LP:WaitForChild("PlayerGui") end)
-if not placed then pcall(function() sg.Parent = gethui() end) end
+local placed = gethui and pcall(function() sg.Parent = gethui() end)
+if not placed then pcall(function() sg.Parent = LP:WaitForChild("PlayerGui") end) end
 
 local box = Instance.new("ScrollingFrame")
 box.Parent = sg
