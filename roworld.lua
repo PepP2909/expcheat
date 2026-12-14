@@ -30,7 +30,7 @@ local Config = {
 	Map   = { Fov = 70, Zoom = 1200, Fullbright = false, FreeCam = false, CamSpeed = 220 },
 	Click = { Enabled = false, Key = Enum.KeyCode.F, CPS = 10, UseFixedPoint = false, Jitter = 3 },
 	Build = { Auto = false, Keyword = "city", Interval = 3, CheckPrice = true },
-	Misc  = { AntiAfk = false, Overlay = true, MenuKey = Enum.KeyCode.Insert },
+	Misc  = { AntiAfk = false, Overlay = true, MenuKey = Enum.KeyCode.Home },
 }
 
 local State = {
@@ -221,7 +221,7 @@ end)
 local hint = create("TextLabel", {
 	Parent = Gui, Position = UDim2.new(0, 14, 1, -40), Size = UDim2.new(0, 420, 0, 20),
 	BackgroundTransparency = 1, Font = Theme.Font, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
-	TextColor3 = Theme.Muted, Text = "expcheat/roworld  •  Insert = menu  •  F2 build point  •  End unload",
+	TextColor3 = Theme.Muted, Text = "expcheat/roworld  •  click ≡ menu  •  F2 build point  •  End unload",
 })
 task.delay(9, function()
 	TweenService:Create(hint, TweenInfo.new(1), { TextTransparency = 1 }):Play()
@@ -258,12 +258,12 @@ local statusOut = create("TextLabel", {
 })
 -- always-visible open button (works without a keyboard)
 local OpenBtn = create("TextButton", {
-	Parent = Gui, Position = UDim2.new(0, 12, 0, 14), Size = UDim2.new(0, 46, 0, 26),
-	BackgroundColor3 = Theme.Panel, BorderSizePixel = 0, Font = Theme.FontBold, TextSize = 13,
-	TextColor3 = Theme.Accent, Text = "menu", ZIndex = 40,
+	Parent = Gui, Position = UDim2.new(0, 12, 0, 14), Size = UDim2.new(0, 74, 0, 30),
+	BackgroundColor3 = Theme.Accent, BackgroundTransparency = 0.1, BorderSizePixel = 0,
+	Font = Theme.FontBold, TextSize = 15, TextColor3 = Theme.Bg, Text = "≡ menu", ZIndex = 40,
 })
-corner(OpenBtn, 7)
-stroke(OpenBtn, Theme.Stroke)
+corner(OpenBtn, 8)
+stroke(OpenBtn, Theme.Accent)
 OpenBtn.MouseButton1Click:Connect(function() Main.Visible = not Main.Visible end)
 create("TextLabel", {
 	Parent = Header, Position = UDim2.new(0, 12, 0, 0), Size = UDim2.new(1, -110, 1, 0),
@@ -273,8 +273,16 @@ create("TextLabel", {
 create("TextLabel", {
 	Parent = Header, Position = UDim2.new(1, -100, 0, 0), Size = UDim2.new(0, 88, 1, 0),
 	BackgroundTransparency = 1, Font = Theme.Font, TextSize = 11, TextColor3 = Theme.Muted,
-	TextXAlignment = Enum.TextXAlignment.Right, Text = "RightShift = hide",
+	TextXAlignment = Enum.TextXAlignment.Right, Text = "menu / Home key",
 })
+
+local CloseBtn = create("TextButton", {
+	Parent = Header, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6, 0, 6),
+	Size = UDim2.new(0, 22, 0, 22), BackgroundColor3 = Theme.Panel, BorderSizePixel = 0,
+	Font = Theme.FontBold, TextSize = 16, TextColor3 = Theme.Text, Text = "×", ZIndex = 6,
+})
+corner(CloseBtn, 6)
+CloseBtn.MouseButton1Click:Connect(function() Main.Visible = false end)
 
 local TabBar = create("Frame", {
 	Parent = Main, Position = UDim2.new(0, 0, 0, 34), Size = UDim2.new(0, 96, 1, -34),
@@ -1084,6 +1092,7 @@ end
 track(UserInputService.InputBegan:Connect(function(input, gpe)
 	if gpe then return end
 	if input.KeyCode == Config.Misc.MenuKey or input.KeyCode == Enum.KeyCode.Insert
+		or input.KeyCode == Enum.KeyCode.Home or input.KeyCode == Enum.KeyCode.M
 		or input.KeyCode == Enum.KeyCode.RightShift or input.KeyCode == Enum.KeyCode.F1 then
 		Main.Visible = not Main.Visible
 	elseif input.KeyCode == Enum.KeyCode.F2 then
